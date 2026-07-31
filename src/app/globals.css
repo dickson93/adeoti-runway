@@ -2,26 +2,219 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F4F3F0;
+    color: #111111;
+    font-family: var(--font-montserrat), system-ui, sans-serif;
+    font-weight: 600;
+    overflow-x: hidden;
+  }
+
+  body.loading {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background-color: #6E1A24;
+    color: #F4F3F0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6E1A24;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .text-editorial {
+    font-family: var(--font-oswald), Impact, sans-serif;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .text-meta {
+    font-family: var(--font-montserrat), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+
+  .text-caption {
+    font-family: var(--font-montserrat), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+    color: #666666;
+  }
+
+  .btn-luxury {
+    @apply relative inline-flex items-center justify-center px-10 py-4
+           bg-burgundy text-cream font-body text-sm tracking-ultra-wide uppercase
+           overflow-hidden transition-all duration-500 ease-out;
+  }
+
+  .btn-luxury::before {
+    content: '';
+    @apply absolute inset-0 bg-burgundy-dark transform -translate-x-full
+           transition-transform duration-500 ease-out;
+  }
+
+  .btn-luxury:hover::before {
+    @apply translate-x-0;
+  }
+
+  .btn-luxury-outline {
+    @apply relative inline-flex items-center justify-center px-10 py-4
+           bg-transparent text-charcoal font-body text-sm tracking-ultra-wide uppercase
+           border border-charcoal/20 overflow-hidden transition-all duration-500 ease-out
+           hover:border-burgundy hover:text-burgundy;
+  }
+
+  .grain-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    animation: grainShift 8s steps(10) infinite;
+  }
+
+  .ambient-layer {
+    overflow: hidden;
+  }
+
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.04;
+    will-change: transform;
+  }
+
+  .ambient-orb-a {
+    width: 40vw;
+    height: 40vw;
+    background: #6E1A24;
+    top: 10%;
+    left: -10%;
+    animation: ambientDriftA 25s ease-in-out infinite;
+  }
+
+  .ambient-orb-b {
+    width: 35vw;
+    height: 35vw;
+    background: #111111;
+    bottom: 5%;
+    right: -5%;
+    animation: ambientDriftB 30s ease-in-out infinite;
+  }
+
+  @keyframes grainShift {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-2%, -2%); }
+    30% { transform: translate(1%, -1%); }
+    50% { transform: translate(-1%, 2%); }
+    70% { transform: translate(2%, 1%); }
+    90% { transform: translate(-1%, -1%); }
+  }
+
+  @keyframes ambientDriftA {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(5vw, 3vh) scale(1.08); }
+  }
+
+  @keyframes ambientDriftB {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-4vw, -2vh) scale(1.05); }
+  }
+
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tap-cursor-wrap {
+    filter: drop-shadow(0 2px 4px rgba(17, 17, 17, 0.12));
+  }
+
+  .shop-nav-link {
+    position: relative;
+  }
+
+  .shop-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .products-page {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .product-glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .shop-nav-link:hover::after {
+    transform: scaleX(1);
   }
 }
